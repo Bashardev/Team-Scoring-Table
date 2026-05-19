@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Details</title>
+</head>
+<body>
+<h2>Team Added Successfully!</h2>
+
+<p><strong>Team Name:</strong> <span th:text="${team.teamName}"></span></p>
+<p><strong>Continent:</strong> <span th:text="${team.continent}"></span></p>
+<p><strong>Wins:</strong> <span th:text="${team.won}"></span></p>
+<p><strong>Losses:</strong> <span th:text="${team.lost}"></span></p>
+<p><strong>Draws:</strong> <span th:text="${team.drawn}"></span></p>
+
+<a th:href="@{/addTeam}">Add Another Team</a>
+</body>
+</html>

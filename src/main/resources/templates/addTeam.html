@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Team</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h2>Add New Team</h2>
+
+<form action="#" th:action="@{/addTeam}" th:object="${team}" method="post">
+    <label>Team Name:</label>
+    <input type="text" th:field="*{teamName}" /><br><br>
+
+    <label>Continent:</label>
+    <select th:field="*{continent}">
+        <option value="Africa">Africa</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="North America">North America</option>
+        <option value="South America">South America</option>
+        <option value="Oceania">Oceania</option>
+    </select><br>
+
+    <label>Number of Wins:</label>
+    <input type="number" th:field="*{won}" /><br><br>
+
+    <label>Number of Losses:</label>
+    <input type="number" th:field="*{lost}" /><br><br>
+
+    <label>Number of Draws:</label>
+    <input type="number" th:field="*{drawn}" /><br><br>
+
+
+    <button type="submit">Add Team</button>
+</form>
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

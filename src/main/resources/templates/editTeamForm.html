@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Team</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; }
+        h2 { color: #004aad; text-align: center; }
+        label { display: inline-block; width: 180px; margin-top: 10px; }
+        input, select { padding: 6px; width: 250px; border-radius: 4px; border: 1px solid #ccc; }
+        button { margin-top: 20px; background-color: #007bff; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+
+<h2>Edit Team Details</h2>
+
+<form th:action="@{'/editTeam/' + ${team.teamId}}" th:object="${team}" method="post">
+    <label>Team ID:</label>
+    <input type="text" th:field="*{teamId}" readonly/><br>
+
+    <label>Team Name:</label>
+    <input type="text" th:field="*{teamName}" required/><br>
+
+    <label>Continent:</label>
+    <select th:field="*{continent}">
+        <option value="Africa">Africa</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="North America">North America</option>
+        <option value="South America">South America</option>
+        <option value="Oceania">Oceania</option>
+    </select><br>
+
+    <label>Wins:</label>
+    <input type="number" th:field="*{won}" min="0"/><br>
+
+    <label>Draws:</label>
+    <input type="number" th:field="*{drawn}" min="0"/><br>
+
+    <label>Losses:</label>
+    <input type="number" th:field="*{lost}" min="0"/><br>
+
+    <button type="submit">Update Team</button>
+</form>
+
+<br>
+<div style="text-align:center;">
+    <a href="/editTeam">← Back to List</a>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

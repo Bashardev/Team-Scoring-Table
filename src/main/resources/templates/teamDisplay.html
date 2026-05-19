@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f7f9fb; }
+        h2 { text-align: center; color: #004aad; }
+        table { width: 90%; margin: auto; border-collapse: collapse; background: white; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #004aad; color: white; }
+        .sort-form { text-align: center; margin-bottom: 20px; }
+        img.flag { width: 50px; height: auto; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<!-- optional header include -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h2>Team Scoring Table</h2>
+
+<div class="sort-form">
+    <form th:action="@{/displayResults}" method="get">
+        <label>Sort By:</label>
+        <input type="radio" name="sortBy" value="name" checked> Name
+        <input type="radio" name="sortBy" value="continent"> Continent
+        <input type="radio" name="sortBy" value="points"> Points
+        <button type="submit">Sort</button>
+    </form>
+</div>
+
+<table id="results">
+    <thead>
+    <tr>
+        <th>Flag</th>
+        <th>Team</th>
+        <th>Continent</th>
+        <th>Won</th>
+        <th>Drawn</th>
+        <th>Lost</th>
+        <th>Played</th>
+        <th>Pts</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="t : ${teams}">
+        <!-- show team flag (optional) -->
+        <td>
+            <img class="flag"
+                 th:src="@{'/images/' + ${#strings.toLowerCase(t.teamName)} + '.jpg'}"
+                 th:alt="${t.teamName} + ' flag'">
+        </td>
+
+        <td th:text="${t.teamName}"></td>
+        <td th:text="${t.continent}"></td>
+        <td class="won" th:text="${t.won}"></td>
+        <td class="drawn" th:text="${t.drawn}"></td>
+        <td class="lost" th:text="${t.lost}"></td>
+        <td class="played">–</td>
+        <td class="points">–</td>
+    </tr>
+
+    <tr th:if="${teams == null or teams.size() == 0}">
+        <td colspan="8">No teams found.</td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- optional footer include -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#results tbody tr').forEach(async (row) => {
+            const won   = parseInt(row.querySelector('.won').textContent)   || 0;
+            const drawn = parseInt(row.querySelector('.drawn').textContent) || 0;
+            const lost  = parseInt(row.querySelector('.lost').textContent)  || 0;
+
+            try {
+                const res = await fetch('/api/calculate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ won, drawn, lost })
+                });
+                const data = await res.json();
+                row.querySelector('.played').textContent = data.played;
+                row.querySelector('.points').textContent = data.points;
+            } catch (e) {
+                console.error('Error calculating points:', e);
+                row.querySelector('.played').textContent = '–';
+                row.querySelector('.points').textContent = '–';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

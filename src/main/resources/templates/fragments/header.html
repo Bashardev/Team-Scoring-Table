@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="header">
+    <header style="background:#004aad; color:white; padding:12px; text-align:center;">
+        <h2>Team Scoring Table</h2>
+        <nav>
+            <a th:href="@{/}" style="color:white; margin:0 12px;">Home</a>
+            <a th:href="@{/addTeam}" style="color:white; margin:0 12px;">Add Team</a>
+            <a th:href="@{/editTeam}" style="color:white; margin:0 12px;">Edit Team</a>
+            <a th:href="@{/deleteTeam}" style="color:white; margin:0 12px;">Delete Team</a>
+            <a th:href="@{/displayResults}" style="color:white; margin:0 12px;">Display Results</a>
+        </nav>
+    </header>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Teams</title>
+    <style>
+        body { font-family: 'Poppins', Arial, sans-serif; background-color: #f7f9fb; margin: 40px; }
+        h2 { color: #004aad; text-align: center; }
+        table { width: 90%; margin: auto; border-collapse: collapse; background: white; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+        th, td { padding: 10px; text-align: center; border-bottom: 1px solid #ddd; }
+        th { background-color: #004aad; color: white; }
+        button { padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; }
+        .delete-btn { background-color: #e74c3c; color: white; }
+        .delete-btn:hover { background-color: #c0392b; }
+        .search-box { text-align: center; margin-bottom: 30px; }
+        input[type="text"] { padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 5px; font-size: 1em; }
+        .no-results { text-align: center; color: #999; margin-top: 20px; }
+    </style>
+</head>
+
+<body>
+
+<!-- Optional Header Fragment -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h2>Delete Teams</h2>
+
+<!-- 🔍 Search Form -->
+<div class="search-box">
+    <form th:action="@{/deleteTeam}" method="get">
+        <input type="text" name="keyword" placeholder="Search by team or continent..." th:value="${keyword}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- 🧾 Teams Table -->
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Team Name</th>
+        <th>Continent</th>
+        <th>Won</th>
+        <th>Drawn</th>
+        <th>Lost</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${teams}">
+        <td th:text="${t.teamId}"></td>
+        <td th:text="${t.teamName}"></td>
+        <td th:text="${t.continent}"></td>
+        <td th:text="${t.won}"></td>
+        <td th:text="${t.drawn}"></td>
+        <td th:text="${t.lost}"></td>
+        <td>
+            <form th:id="'deleteForm-' + ${t.teamId}"
+                  th:action="@{'/deleteTeam/' + ${t.teamId}}"
+                  method="post">
+                <!-- ✅ SAFE BUTTON USING data-* ATTRIBUTES -->
+                <button type="button" class="delete-btn"
+                        th:attr="data-id=${t.teamId}, data-name=${t.teamName}"
+                        onclick="confirmDelete(this)">
+                    DELETE
+                </button>
+            </form>
+        </td>
+    </tr>
+
+    <!-- 🕳️ If no teams exist -->
+    <tr th:if="${teams == null or teams.size() == 0}">
+        <td colspan="7" class="no-results">No teams found.</td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Optional Footer Fragment -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- ✅ JS Fix -->
+<script>
+    function confirmDelete(button) {
+        const teamId = button.getAttribute('data-id');
+        const teamName = button.getAttribute('data-name');
+
+        if (confirm("Are you sure you want to delete " + teamName + "?")) {
+            document.getElementById("deleteForm-" + teamId).submit();
+        }
+    }
+</script>
+
+</body>
+</html>
